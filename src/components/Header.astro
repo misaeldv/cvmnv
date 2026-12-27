@@ -37,8 +37,6 @@ const navItems = [
     }
   </nav>
 </header>
-  </nav>
-</header>
 <script>
     document.addEventListener("astro:page-load", () => {
       const sections = document.querySelectorAll("section")
@@ -83,14 +81,26 @@ const navItems = [
   
   <style>
     nav {
+      --nav-scrolled-bg: rgb(255 255 255 / 0.5);
       animation: nav-shadown 1s linear both;
       animation-timeline: scroll();
       animation-range: 0 100px;
     }
-  
+
+    @media (prefers-color-scheme: dark) {
+      nav {
+        --nav-scrolled-bg: rgb(31 41 55 / 0.9);
+      }
+    }
+
     @keyframes nav-shadown {
       to {
-        @apply shadow-lg ring-1 backdrop-blur dark:bg-gray-800/90 bg-white/50 ring-white/10;
+        background-color: var(--nav-scrolled-bg);
+        box-shadow:
+          0 10px 15px -3px rgb(0 0 0 / 0.1),
+          0 4px 6px -4px rgb(0 0 0 / 0.1),
+          0 0 0 1px rgb(255 255 255 / 0.1);
+        backdrop-filter: blur(8px);
       }
     }
   </style>
