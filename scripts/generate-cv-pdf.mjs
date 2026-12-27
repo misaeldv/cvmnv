@@ -28,7 +28,7 @@ doc.pipe(createWriteStream(out));
 const width = doc.page.width - doc.page.margins.left - doc.page.margins.right;
 
 function heading(text) {
-  doc.moveDown(0.7);
+  doc.moveDown(0.55);
   doc.font('Helvetica-Bold').fontSize(9).fillColor(accent).text(text.toUpperCase(), {
     characterSpacing: 0.6,
   });
@@ -36,25 +36,36 @@ function heading(text) {
   const y = doc.y;
   doc.moveTo(doc.page.margins.left, y).lineTo(doc.page.margins.left + width, y)
     .lineWidth(0.6).strokeColor(rule).stroke();
-  doc.moveDown(0.35);
+  doc.moveDown(0.3);
 }
 
 function bullet(text) {
-  doc.font('Helvetica').fontSize(9.5).fillColor(ink).text(`· ${text}`, {
+  doc.font('Helvetica').fontSize(9.2).fillColor(ink).text(`· ${text}`, {
     width: width - 10,
     indent: 10,
-    lineGap: 2,
+    lineGap: 1.5,
   });
 }
 
 // Header
-doc.font('Helvetica-Bold').fontSize(22).fillColor(ink).text(cv.name);
-doc.font('Helvetica').fontSize(11.5).fillColor(ink).text(cv.role);
+const photoSize = 92;
+const photoX = doc.page.width - doc.page.margins.right - photoSize;
+const photoY = doc.page.margins.top;
+doc.image(resolve(root, 'public/img/retrato.jpg'), photoX, photoY, {
+  width: photoSize,
+  height: photoSize,
+});
+doc.rect(photoX, photoY, photoSize, photoSize).lineWidth(0.75).strokeColor(rule).stroke();
+const headerWidth = width - photoSize - 18;
+
+doc.font('Helvetica-Bold').fontSize(20).fillColor(ink).text(cv.name, { width: headerWidth });
+doc.font('Helvetica').fontSize(11).fillColor(ink).text(cv.role, { width: headerWidth });
 doc.moveDown(0.15);
 doc.font('Helvetica').fontSize(9).fillColor(muted)
-  .text(`${cv.location} · ${cv.mode}`);
+  .text(`${cv.location} · ${cv.mode}`, { width: headerWidth });
 doc.font('Helvetica').fontSize(9).fillColor(muted)
-  .text(`misaelnv.dev · linkedin.com/in/misaelnv · github.com/misaeldv`);
+  .text(`misaelnv.dev · linkedin.com/in/misaelnv · github.com/misaeldv`, { width: headerWidth });
+doc.y = Math.max(doc.y, photoY + photoSize);
 
 // Perfil
 heading('Perfil');
@@ -68,7 +79,7 @@ for (const r of cv.roles) {
   doc.font('Helvetica').fontSize(9.2).fillColor(muted)
     .text(`${r.company} · ${r.period}`);
   doc.font('Helvetica').fontSize(9.3).fillColor(ink).text(r.scope, { width });
-  doc.moveDown(0.35);
+  doc.moveDown(0.25);
 }
 doc.font('Helvetica').fontSize(9).fillColor(muted)
   .text(`Trayectoria por empleador: ${cv.employers.map((e) => `${e.name} (${e.period}, ${e.total})`).join('; ')}.`, { width });
@@ -82,9 +93,9 @@ heading('Qué hago');
 for (const c of cv.capabilities) {
   doc.font('Helvetica-Bold').fontSize(9.6).fillColor(ink).text(`${c.title}: `, { continued: true });
   doc.font('Helvetica').fontSize(9.6).fillColor(ink).text(c.line, { width });
-  doc.moveDown(0.15);
+  doc.moveDown(0.1);
 }
-doc.font('Helvetica').fontSize(9.2).fillColor(muted).text(`Stack: ${cv.stack}.`, { width });
+doc.font('Helvetica').fontSize(9).fillColor(muted).text(`Stack: ${cv.stack}.`, { width });
 
 // Capacidades
 heading('Capacidades');
@@ -100,10 +111,6 @@ doc.font('Helvetica-Bold').fontSize(9.8).fillColor(ink).text(cv.education.degree
 doc.font('Helvetica').fontSize(9.3).fillColor(muted).text(cv.education.institution);
 doc.moveDown(0.4);
 for (const c of cv.courses) bullet(c);
-
-doc.moveDown(1);
-doc.font('Helvetica').fontSize(8).fillColor(muted)
-  .text('CV en línea: misaelnv.dev', doc.page.margins.left, doc.y, { width, align: 'right' });
 
 doc.end();
 await new Promise((res, rej) => doc.on('end', res).on('error', rej));
