@@ -5,6 +5,25 @@ import { cv } from '../data/cv';
 <section id="sobre-mi" class="section well" aria-labelledby="sobre-mi-title">
   <div class="container about">
     <h2 id="sobre-mi-title">Sobre mí</h2>
+    <figure class="about__portrait">
+      <div
+        class="portrait__slot"
+        data-slot="portrait"
+        data-alt="Retrato profesional de Misael Noriega Valdez"
+      >
+        <img
+          src="/img/retrato.jpg"
+          width="1024"
+          height="1024"
+          alt="Misael Noriega Valdez, líder de TI y desarrollo de software"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="portrait__caption" data-keep>
+        Líder de Integración y Desarrollo en CHRISTUS MUGUERZA
+      </figcaption>
+    </figure>
     <p class="about__text">{cv.about}</p>
     <aside class="about__aside" aria-labelledby="habilidades-title">
       <h3 id="habilidades-title">Habilidades clave</h3>

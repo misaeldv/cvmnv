@@ -1,5 +1,5 @@
 /* Hallmark · shape: Index-First · genre: editorial · theme: Almanac (deal 2/3, seed online-portfolio-manager-software-0f01·0d23d61e·2026-12-27·r0) · redesign: full
- * hero: Ledge · nav: banner over a quiet bar · footer: letter close · imagery: none · signature: the career record table on the hero sheet · job: hire · draw: 447edb · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+ * hero: Ledge · nav: banner over a quiet bar · footer: letter close · imagery: portrait (user's own, muted, slot portrait) · signature: the career record table on the hero sheet · job: hire · draw: 447edb · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, the record table, the drop cap and one magenta row carry the page; no cards, shadows or extra rules */
 /* Hallmark · hero-review: in-thread (render tier unavailable) · 0 findings · finish-review: in-thread (render tier unavailable) · 0 findings · the reference-record idea carries from the hero sheet to the experience table and education record */
 @import "tailwindcss";
@@ -491,13 +491,33 @@ a:hover {
 /* Sobre mi */
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
   gap: var(--gap-columns);
   align-items: start;
 }
 
 .about h2 {
   grid-column: 1;
+}
+
+.about__portrait {
+  grid-column: 1;
+  margin: 0;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.portrait__slot {
+  aspect-ratio: 1 / 1;
+  outline: var(--rule-hair) solid var(--color-rule-2);
+  outline-offset: -1px;
+}
+
+.portrait__caption {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
 }
 
 .about__text {
@@ -672,6 +692,7 @@ a:hover {
   }
 
   .about h2,
+  .about__portrait,
   .about__text,
   .about__aside {
     grid-column: auto;
