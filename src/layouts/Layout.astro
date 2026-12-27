@@ -1,49 +1,80 @@
 ---
-import '../styles/global.css';
+import Header from '../components/Header.astro';
+import ClientRouter from "astro/components/ClientRouter.astro";
+import Footer from '../components/Footer.astro';
+import { cv } from '../data/cv.ts';
 
 interface Props {
 	title: string;
+	description?: string;
 }
 
-const { title } = Astro.props;
-import Header from '../components/Header.astro';
-import ClientRouter from "astro/components/ClientRouter.astro";
-import Footer from '../components/Footer.astro'
+const {
+	title,
+	description = "CV en línea de Misael Noriega Valdez, líder de TI y desarrollo de software en Monterrey, Nuevo León, México.",
+} = Astro.props;
 
+const site = Astro.site ?? new URL('https://misaelnv.dev');
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const person = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: cv.name,
+	jobTitle: cv.role,
+	url: canonical,
+	description,
+	sameAs: [cv.links.linkedin, cv.links.github],
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: "Monterrey",
+		addressRegion: "Nuevo León",
+		addressCountry: "MX",
+	},
+	worksFor: { "@type": "Organization", name: "CHRISTUS MUGUERZA" },
+	alumniOf: {
+		"@type": "CollegeOrUniversity",
+		name: cv.education.institution,
+	},
+	knowsAbout: [...cv.aptitudes, cv.stack],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Astro description" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:type" content="profile" />
+		<meta property="og:site_name" content={cv.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content="es_MX" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<script type="application/ld+json" set:html={JSON.stringify(person)} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600&family=Newsreader:opsz,wght@6..72,400&family=IBM+Plex+Mono:wght@400&display=swap"
+			rel="stylesheet"
+		/>
 		<title>{title}</title>
 		<ClientRouter />
 	</head>
-	<body class="antialiased text-slate-200 bg-white dark:bg-slate-900">
-		<div>
-			<div class="absolute z-10 top-0 inset-x-0 flex justify-center overflow-hidden pointer-events-none">
-				<div class="w-[108rem] flex-none flex justify-end">
-					<picture>
-						<source srcset="/img/docs@30.8b9a76a2.avif" type="image/avif">
-						<img src="/img/docs@tinypng.d9e4dcdc.png" alt="" class="w-[71.75rem] flex-none max-w-none dark:hidden" decoding="async">
-					</picture>
-					<picture>
-						<source srcset="/img/docs-dark@30.1a9f8cbf.avif" type="image/avif">
-						<img src="/img/docs-dark@tinypng.1bbe175e.png" alt="" class="w-[90rem] flex-none max-w-none hidden dark:block" decoding="async">
-					</picture>
-				</div>
-			</div>
-			<Header />		
-			<slot />
-			<Footer />
-		</div>
+	<body>
+		<Header />
+		<slot />
+		<Footer />
 	</body>
 </html>
-<style is:global>
-	
-</style>
 
+<style is:global>
+@import "../styles/global.css";
+</style>

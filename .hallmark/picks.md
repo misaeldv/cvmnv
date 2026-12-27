@@ -1,0 +1,14 @@
+**Hallmark · v2.0.0**
+
+- **Redesign** · full · 1 page (/)
+- **Before** · Floor 0 FAIL static (render tier unavailable: no puppeteer-core or Chrome; the before record is empty because the target index.astro imports its content from components) · manual read: a dark bento template with placeholder contact data, template title/domain, four undated jobs, an icon grid for technologies, Astro docs background images, and a `mailto` footer · stays: the four section ids, the two social URLs, ClientRouter, Header IntersectionObserver, Spanish copy
+- **Keeps** · ids #inicio, #experiencia, #sobre-mi, #contacto · LinkedIn and GitHub URLs · ClientRouter · Header IntersectionObserver · html lang es
+- **Files** · edit: src/pages/index.astro, src/layouts/Layout.astro, src/components/Header.astro, src/components/Footer.astro, src/styles/global.css · create: src/data/cv.ts, src/components/Hero.astro, Experience.astro, Results.astro, Capabilities.astro, About.astro, Education.astro, Contact.astro · neutralize (deletion left for T2 cleanup): Bento.astro, BentoItem.astro, AcercadeMi.astro, TecnologiasGrid.astro, Experiencia.astro, src/info.json · leave: public assets for T2 cleanup
+- **Shape** · Index-First (swapped from draw 447edb's Conversational FAQ: a CV is a record, not a Q&A) · genre editorial · job: hire, the action in the hero and at the close
+- **Theme** · Almanac, dealt 2/3 (cool slate stock, pale sheet, blue-black ink, Hanken Grotesk over Newsreader, Plex Mono figures, deep magenta signal, square corners, two rule weights) · posture restrained
+- **Chrome** · nav: banner over a quiet bar (static location banner over edge-aligned bar; swapped from draw 447edb's retracting bar because a CV has no promo to retract around) · footer: letter close
+- **Hero** · Ledge: the career record table on the tall top field, the head, one sentence and actions resting at the base
+- **Signature** · the career record table printed on a sheet across the hero's top field: three employers, their periods and totals, current employer marked in magenta
+- **Sections** · Hero · Experiencia (table) · Logros (statement) · Qué hago (rows, stack, Capacidades) · Sobre mí (drop cap and habilidades clave) · Formación y cursos (two-column record) · Contacto (paper-3 well with LinkedIn, GitHub, ubicación, CV) · Footer
+- **Material** · real: name, role, location, dates, team sizes (2 and 6 a 7), employers, roles, achievements, LinkedIn aptitudes, key skills, courses, education (Ingeniería Industrial y de Sistemas, Universidad Interamericana del Norte), stack · pictures: none (type-led words page; avatar intentionally unused) · absent: logos, quotes, invented metrics, email, phone, client names
+- **Sweep** · static Floor 0 FAIL · Reflex 0 · WARN 0 (render tier not run: no puppeteer-core or Chrome) · kept 0/0 recorded (before record empty because index.astro imports components; ids, links, ClientRouter and observer verified by hand) · astro check 0 errors

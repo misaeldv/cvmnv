@@ -1,11 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Bento from '../components/Bento.astro';
+import Hero from '../components/Hero.astro';
+import Experience from '../components/Experience.astro';
+import Results from '../components/Results.astro';
+import Capabilities from '../components/Capabilities.astro';
+import About from '../components/About.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
 
+const title = "Misael Noriega Valdez | Líder de TI y Desarrollo de Software";
 ---
 
-<Layout title="Porfolio de Misael N - Desarrollador y Programador Web con 12 años de experiencia">
-	<main class="container mx-auto px-3 z-10 relative" >
-    <Bento />
-	</main>
+<Layout title={title}>
+  <main>
+    <Hero />
+    <Experience />
+    <Results />
+    <Capabilities />
+    <About />
+    <Education />
+    <Contact />
+  </main>
 </Layout>

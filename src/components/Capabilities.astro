@@ -1,0 +1,30 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section id="que-hago" class="section" aria-labelledby="que-hago-title">
+  <div class="container capabilities">
+    <div class="capabilities__head">
+      <h2 id="que-hago-title">Qué hago</h2>
+    </div>
+    <div class="capabilities__body">
+      <div class="capabilities__rows">
+        {
+          cv.capabilities.map((item) => (
+            <article class="capabilities__row">
+              <h3>{item.title}</h3>
+              <p>{item.line}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="stack-line"><span class="label">Stack</span>{cv.stack}</p>
+      <div class="aptitudes">
+        <h3>Capacidades</h3>
+        <ul>
+          {cv.aptitudes.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

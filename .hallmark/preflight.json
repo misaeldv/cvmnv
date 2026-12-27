@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-12-27",
+  "findings": {
+    "fonts": "No custom faces; Tailwind default sans stack (src/styles/global.css L1, no font links in Layout.astro)",
+    "palette": "No palette tokens; Tailwind slate/yellow utility classes in components (e.g. src/components/Header.astro, Bento.astro)",
+    "motion": "No motion library; CSS scroll-driven nav shadow and hover scales (Header.astro, Bento.astro)",
+    "spacing": "Tailwind default 4pt scale (no config); container widths via Tailwind max-w utilities",
+    "framework": "Astro 7 + Tailwind 4 via @tailwindcss/vite (package.json, astro.config.mjs)"
+  },
+  "preserve": ["Astro 7 + Tailwind 4 pipeline", "ClientRouter in Layout.astro", "Header IntersectionObserver wiring"],
+  "introduce": ["Hallmark shape, theme tokens, data model, gates, hero discipline"]
+}

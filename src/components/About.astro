@@ -1,0 +1,16 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section id="sobre-mi" class="section well" aria-labelledby="sobre-mi-title">
+  <div class="container about">
+    <h2 id="sobre-mi-title">Sobre mí</h2>
+    <p class="about__text">{cv.about}</p>
+    <aside class="about__aside" aria-labelledby="habilidades-title">
+      <h3 id="habilidades-title">Habilidades clave</h3>
+      <ul>
+        {cv.strengths.map((item) => <li>{item}</li>)}
+      </ul>
+    </aside>
+  </div>
+</section>

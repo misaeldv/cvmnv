@@ -1,0 +1,33 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Index-First",
+  "theme": "Almanac",
+  "axes": "Hanging|Asymmetric spans|Hairline|Outlined|None|None",
+  "hero": "Ledge",
+  "nav": "banner over a quiet bar",
+  "footer": "letter close",
+  "imagery": "none",
+  "photos": [],
+  "entry": "cv-misaelnv",
+  "fingerprint": "Hanging|Asymmetric spans|Hairline|Outlined|None|None",
+  "sections": [
+   "Hero",
+   "Experiencia",
+   "Logros",
+   "Que hago",
+   "Sobre mi",
+   "Formacion y cursos",
+   "Contacto",
+   "Footer"
+  ],
+  "signature": "the career record table printed on a sheet across the hero top field",
+  "waived": [],
+  "prompt": "online CV and portfolio of an IT manager and software development leader",
+  "genre": "editorial",
+  "draw": "447edb",
+  "date": "2026-12-27"
+ }
+]

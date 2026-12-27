@@ -1,0 +1,20 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section id="formacion" class="section section--compact" aria-labelledby="formacion-title">
+  <div class="container education">
+    <h2 id="formacion-title">Formación y cursos</h2>
+    <div class="edu__block">
+      <h3>Formación</h3>
+      <p>{cv.education.degree}</p>
+      <p class="edu__institution">{cv.education.institution}</p>
+    </div>
+    <div class="edu__block">
+      <h3>Cursos y certificaciones</h3>
+      <ul>
+        {cv.courses.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

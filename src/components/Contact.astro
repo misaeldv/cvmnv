@@ -1,0 +1,27 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section id="contacto" class="contact-section well well--deep" aria-labelledby="contacto-title">
+  <div class="container contact">
+    <h2 id="contacto-title">Contacto</h2>
+    <ul class="contact__rows">
+      <li>
+        <span class="contact__label">LinkedIn</span>
+        <a href={cv.links.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/misaelnv</a>
+      </li>
+      <li>
+        <span class="contact__label">GitHub</span>
+        <a href={cv.links.github} target="_blank" rel="noopener noreferrer">github.com/misaeldv</a>
+      </li>
+      <li>
+        <span class="contact__label">Ubicación</span>
+        <span>{cv.location} ({cv.mode})</span>
+      </li>
+      <li>
+        <span class="contact__label">CV</span>
+        <a href={cv.links.cv} download>Descargar CV</a>
+      </li>
+    </ul>
+  </div>
+</section>
