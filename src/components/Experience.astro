@@ -7,29 +7,21 @@ import { cv } from '../data/cv';
     <div class="section-head">
       <h2 id="experiencia-title">Dónde he trabajado</h2>
     </div>
-    <div class="sheet">
-      <table class="record-table">
-        <thead>
-          <tr>
-            <th scope="col">Puesto</th>
-            <th scope="col">Empleador</th>
-            <th scope="col">Alcance</th>
-            <th scope="col" class="num">Periodo</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            cv.roles.map((role) => (
-              <tr class={role.current ? 'is-current' : undefined}>
-                <th scope="row">{role.title}</th>
-                <td>{role.company}</td>
-                <td>{role.scope}</td>
-                <td class="num"><time>{role.period}</time></td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
+    <ol class="roles">
+      {
+        cv.roles.map((role) => (
+          <li class="role" data-current={role.current ? 'true' : undefined}>
+            <div class="role__main">
+              <h3 class="role__title">{role.title}</h3>
+              <p class="role__detail">
+                <span class="role__company">{role.company}</span>
+                <span class="role__scope">{role.scope}</span>
+              </p>
+            </div>
+            <time class="role__period">{role.period}</time>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>

@@ -5,7 +5,7 @@ Derived from the owner's `design.md` (Mintlify's public system, L18 in `odd/task
 
 ## System
 - Genre: modern-minimal
-- Shape of the first page: Index-First (the career record table leads)
+- Shape of the first page: Index-First (the display headline leads; the role list sits in the first band below)
 - Theme: design.md locked — vibe: "developer-grade white canvas, ink pills, one mint signal"
 - Axes: white canvas / Inter 600 display / mint accent band · posture: restrained
 

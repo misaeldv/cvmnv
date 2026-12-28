@@ -4,25 +4,6 @@ import { cv } from '../data/cv';
 
 <section id="inicio" class="hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
-    <figure class="record sheet" aria-label="Trayectoria por empleador">
-      <div class="record__head">
-        <span class="record__label">Empleador</span>
-        <span class="record__label">Total</span>
-        <span class="record__label">Periodo</span>
-      </div>
-      <ol class="record__rows">
-        {
-          cv.employers.map((employer, index) => (
-            <li class="record__row" data-current={index === 0 ? 'true' : undefined}>
-              <span class="record__company">{employer.name}</span>
-              <span class="record__total">{employer.total}</span>
-              <time class="record__period">{employer.period}</time>
-            </li>
-          ))
-        }
-      </ol>
-    </figure>
-
     <div class="hero__base">
       <h1 id="hero-title">{cv.role}</h1>
       <p class="hero__lede">{cv.name}, más de 15 años de trayectoria.</p>
