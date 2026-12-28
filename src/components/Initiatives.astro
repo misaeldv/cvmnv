@@ -1,0 +1,21 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section id="iniciativas" class="section" aria-labelledby="iniciativas-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="iniciativas-title">Iniciativas recientes</h2>
+    </div>
+    <ul class="initiatives">
+      {
+        cv.initiatives.map((item) => (
+          <li class="initiative">
+            <h3 class="initiative__title">{item.title}</h3>
+            <p class="initiative__text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

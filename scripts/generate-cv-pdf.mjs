@@ -84,6 +84,14 @@ for (const r of cv.roles) {
 doc.font('Helvetica').fontSize(9).fillColor(muted)
   .text(`Trayectoria por empleador: ${cv.employers.map((e) => `${e.name} (${e.period}, ${e.total})`).join('; ')}.`, { width });
 
+// Iniciativas
+heading('Iniciativas recientes');
+for (const it of cv.initiatives) {
+  doc.font('Helvetica-Bold').fontSize(9.4).fillColor(ink).text(it.title);
+  doc.font('Helvetica').fontSize(8.8).fillColor(ink).text(it.text, { width, lineGap: 1.2 });
+  doc.moveDown(0.15);
+}
+
 // Logros
 heading('Logros');
 bullet(cv.achievements);
@@ -105,11 +113,15 @@ for (const a of cv.aptitudes) bullet(a);
 heading('Habilidades clave');
 for (const s of cv.strengths) bullet(s);
 
-// Formacion y cursos
-heading('Formación y cursos');
-doc.font('Helvetica-Bold').fontSize(9.8).fillColor(ink).text(cv.education.degree);
-doc.font('Helvetica').fontSize(9.3).fillColor(muted).text(cv.education.institution);
-doc.moveDown(0.4);
+// Formacion, certificaciones y cursos
+heading('Formación y certificaciones');
+doc.font('Helvetica-Bold').fontSize(9.6).fillColor(ink).text(cv.education.degree);
+doc.font('Helvetica').fontSize(9.1).fillColor(muted).text(cv.education.institution);
+doc.moveDown(0.3);
+doc.font('Helvetica-Bold').fontSize(9.2).fillColor(ink).text('Certificaciones');
+for (const c of cv.certifications) bullet(`${c.name}, ${c.issuer}, ${c.date}`);
+doc.moveDown(0.2);
+doc.font('Helvetica-Bold').fontSize(9.2).fillColor(ink).text('Cursos');
 for (const c of cv.courses) bullet(c);
 
 doc.end();

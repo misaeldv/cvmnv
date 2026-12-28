@@ -4,17 +4,32 @@ import { cv } from '../data/cv';
 
 <section id="formacion" class="section section--compact" aria-labelledby="formacion-title">
   <div class="container education">
-    <h2 id="formacion-title">Formación y cursos</h2>
+    <h2 id="formacion-title">Formación y certificaciones</h2>
     <div class="edu__block">
       <h3>Formación</h3>
       <p>{cv.education.degree}</p>
       <p class="edu__institution">{cv.education.institution}</p>
     </div>
-    <div class="edu__block">
-      <h3>Cursos y certificaciones</h3>
-      <ul>
-        {cv.courses.map((item) => <li>{item}</li>)}
-      </ul>
+    <div class="edu__groups">
+      <div class="edu__block">
+        <h3>Certificaciones</h3>
+        <ul>
+          {
+            cv.certifications.map((item) => (
+              <li>
+                <span class="cert__name">{item.name}</span>
+                <span class="cert__meta">{item.issuer}, {item.date}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="edu__block">
+        <h3>Cursos</h3>
+        <ul>
+          {cv.courses.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
     </div>
   </div>
 </section>

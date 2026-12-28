@@ -12,6 +12,17 @@ export interface Role {
   current?: boolean;
 }
 
+export interface Initiative {
+  title: string;
+  text: string;
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  date: string;
+}
+
 export const cv = {
   name: "Misael Noriega Valdez",
   role: "Líder de TI y Desarrollo de Software",
@@ -31,7 +42,7 @@ export const cv = {
     {
       title: "Líder de Integración y Desarrollo",
       company: "CHRISTUS MUGUERZA",
-      scope: "Equipo de 6 a 7 personas",
+      scope: "Equipo de desarrollo e integración",
       period: "may. 2025 a la actualidad",
       current: true,
     },
@@ -44,7 +55,7 @@ export const cv = {
     {
       title: "Ingeniero de desarrollo de software",
       company: "CHRISTUS MUGUERZA",
-      scope: "Coordinador de 2 personas",
+      scope: "Coordinación de equipo de desarrollo",
       period: "ago. 2015 a may. 2025",
     },
     {
@@ -63,19 +74,43 @@ export const cv = {
   achievements:
     "Software de ingresos para el sector salud, mejores prácticas de desarrollo e implementación de OCR para la admisión de pacientes.",
   capabilities: [
-    { title: "Liderazgo e integración", line: "Equipos de 2 y de 6 a 7 personas." },
+    { title: "Liderazgo e integración", line: "Equipos de desarrollo e integración, y derivación de servicios nuevos al middleware." },
+    { title: "Plataforma y entrega", line: "Portales y micrositios con frameworks TypeScript en infraestructura self-hosted, y CI/CD de APEX en dev, QA y producción." },
+    { title: "IA aplicada", line: "Adopción de agentes de IA en el equipo para revisión de repositorios, micrositios de apoyo y automatización de despliegues." },
     { title: "Sistemas conectados", line: "SOA Suite, OSB y Oracle Cloud OIC." },
     { title: "Software Full Stack", line: "Oracle Apex, PL/SQL, SQL y componentes heredados." },
   ],
-  stack: "Oracle Apex, PL/SQL, SQL, SOA Suite, OSB, Oracle Cloud OIC, JavaScript y TypeScript",
+  stack: "Frameworks TypeScript, Oracle Apex, PL/SQL, SQL, SOA Suite, OSB y Oracle Cloud OIC",
+  initiatives: [
+    {
+      title: "Plataforma de portales ágiles",
+      text: "Impulsé una plataforma self-hosted para portales y micrositios internos y externos con frameworks TypeScript, con su repositorio de configuración y lineamientos para que el equipo construya sin depender de Oracle APEX ni de la base Oracle.",
+    },
+    {
+      title: "CI/CD de APEX en dev, QA y producción",
+      text: "Establecí, con apoyo de IA, un proceso de integración y entrega continua sobre la base Oracle que libera automáticamente los proyectos APEX en dev, QA y producción, con foco en bajar los tiempos de despliegue.",
+    },
+    {
+      title: "Liderazgo de integración",
+      text: "Lidero la práctica de integración del equipo: marco cuándo un requerimiento necesita un servicio nuevo y lo derivo para construirlo en el middleware, e impulso la revisión asistida por IA de los proyectos como control previo.",
+    },
+    {
+      title: "Adopción de IA en el equipo",
+      text: "Impulso el uso de agentes de IA en el equipo para revisión de repositorios, micrositios de apoyo y automatización de despliegues, y evalúo herramientas y estrategias antes de incorporarlas.",
+    },
+  ],
   aptitudes: [
     "Arquitectura de soluciones y Gobierno de TI",
     "Transformación Digital",
     "Gestión de Proyectos y Metodologías Ágiles (Agile/Scrum)",
     "Gestión de equipos de TI y Liderazgo de equipos",
+    "Dirección de plataformas de portales y micrositios (self-hosted)",
+    "CI/CD y automatización de liberaciones Oracle APEX",
+    "Integración de sistemas con SOA Suite y Oracle Cloud OIC",
+    "Adopción de IA en equipos de desarrollo (agentes de IA, MCP)",
   ],
   about:
-    "Líder de Tecnología con más de 15 años de trayectoria transformando procesos de negocio a través del desarrollo de software, integración de sistemas complejos y estrategia digital. A lo largo de mi carrera me he especializado en dirigir la transición técnica y cultural de las organizaciones…",
+    "Líder de Tecnología con más de 15 años de trayectoria transformando procesos de negocio a través del desarrollo de software, integración de sistemas complejos y estrategia digital. A lo largo de mi carrera me he especializado en dirigir la transición técnica y cultural de las organizaciones. En los últimos años lidero la adopción de IA en el equipo y la definición de una plataforma propia de portales con frameworks TypeScript.",
   strengths: [
     "Facilidad de aprendizaje",
     "Comprensión profunda de problemas",
@@ -85,6 +120,11 @@ export const cv = {
     institution: "Universidad Interamericana del Norte",
     degree: "Ingeniería Industrial y de Sistemas",
   },
+  certifications: [
+    { name: "Model Context Protocol: Advanced Topics", issuer: "Anthropic", date: "nov. 2026" },
+    { name: "AI Fluency for Creative Work", issuer: "Anthropic", date: "sept. 2026" },
+    { name: "AI Capabilities and Limitations", issuer: "Anthropic", date: "sept. 2026" },
+  ],
   courses: [
     "Certificación en SQL Tuning",
     "Desarrollo web en Oracle Apex",
