@@ -119,7 +119,7 @@ doc.font('Helvetica-Bold').fontSize(9.6).fillColor(ink).text(cv.education.degree
 doc.font('Helvetica').fontSize(9.1).fillColor(muted).text(cv.education.institution);
 doc.moveDown(0.3);
 doc.font('Helvetica-Bold').fontSize(9.2).fillColor(ink).text('Certificaciones');
-for (const c of cv.certifications) bullet(`${c.name}, ${c.issuer}, ${c.date}`);
+for (const c of cv.certifications) bullet(`${c.name}, ${c.issuer}${c.date ? `, ${c.date}` : ''}`);
 doc.moveDown(0.2);
 doc.font('Helvetica-Bold').fontSize(9.2).fillColor(ink).text('Cursos');
 for (const c of cv.courses) bullet(c);

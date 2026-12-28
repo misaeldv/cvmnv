@@ -18,7 +18,7 @@ import { cv } from '../data/cv';
             cv.certifications.map((item) => (
               <li>
                 <span class="cert__name">{item.name}</span>
-                <span class="cert__meta">{item.issuer}, {item.date}</span>
+                <span class="cert__meta">{item.issuer}{item.date ? `, ${item.date}` : ''}</span>
               </li>
             ))
           }

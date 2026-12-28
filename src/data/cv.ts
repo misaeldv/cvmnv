@@ -121,9 +121,11 @@ export const cv = {
     degree: "Ingeniería Industrial y de Sistemas",
   },
   certifications: [
-    { name: "Model Context Protocol: Advanced Topics", issuer: "Anthropic", date: "nov. 2026" },
-    { name: "AI Fluency for Creative Work", issuer: "Anthropic", date: "sept. 2026" },
-    { name: "AI Capabilities and Limitations", issuer: "Anthropic", date: "sept. 2026" },
+    { name: "Model Context Protocol: Temas avanzados", issuer: "Anthropic", date: "nov. 2026" },
+    { name: "Claude Code en acción", issuer: "Anthropic", date: "" },
+    { name: "AI Fluency para el trabajo creativo", issuer: "Anthropic", date: "sept. 2026" },
+    { name: "AI Fluency para builders", issuer: "Anthropic", date: "" },
+    { name: "Capacidades y limitaciones de la IA", issuer: "Anthropic", date: "sept. 2026" },
   ],
   courses: [
     "Certificación en SQL Tuning",
